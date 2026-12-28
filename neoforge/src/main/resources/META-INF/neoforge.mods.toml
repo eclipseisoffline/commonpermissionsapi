@@ -10,6 +10,9 @@ authors="eclipseisoffline"
 description='''${mod_description}'''
 
 [[mixins]]
+config="commonpermissionsapi.mixins.json"
+
+[[mixins]]
 config="commonpermissionsapi-neoforge.mixins.json"
 
 [[dependencies]]

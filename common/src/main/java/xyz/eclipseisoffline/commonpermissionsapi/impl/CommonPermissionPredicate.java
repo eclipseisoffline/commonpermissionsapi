@@ -1,6 +1,7 @@
 package xyz.eclipseisoffline.commonpermissionsapi.impl;
 
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionSetSupplier;
@@ -19,6 +20,7 @@ public record CommonPermissionPredicate<S extends PermissionSetSupplier>(Predica
     public static Optional<ServerPlayer> playerFromPermissions(PermissionSetSupplier set) {
         return switch (set) {
             case SuggestionContext context when context.entity() instanceof ServerPlayer suggestionPlayer -> Optional.of(suggestionPlayer);
+            case ParseContext context -> ParseContextPlayerHolder.common_permissions_api$getPlayer(context);
             case CommandSourceStack stack -> Optional.ofNullable(stack.getPlayer());
             default -> Optional.empty();
         };

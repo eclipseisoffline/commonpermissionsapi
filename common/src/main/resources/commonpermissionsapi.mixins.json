@@ -4,7 +4,8 @@
   "package": "xyz.eclipseisoffline.commonpermissionsapi.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "CommandBoxMixin"
+    "CommandBoxMixin",
+    "ParseContextMixin"
   ],
   "injectors": {
     "defaultRequire": 1
